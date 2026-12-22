@@ -31,6 +31,30 @@ jobs:
           PROJECT_DIR="$(find source -type f -name settings.gradle -printf '%h\n' | head -n 1)"
           if [ -z "$PROJECT_DIR" ]; then echo "Could not find settings.gradle"; exit 1; fi
           echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
+      - name: Apply v2.6.0 UI refresh
+        run: |
+          ASSET_DIR="$PROJECT_DIR/app/src/main/assets"
+          if [ ! -f "$ASSET_DIR/index.html" ]; then
+            ASSET_DIR="$(find "$PROJECT_DIR" -type f -name index.html -path '*/assets/*' -printf '%h\n' | head -n 1)"
+          fi
+          if [ -z "$ASSET_DIR" ] || [ ! -f "$ASSET_DIR/index.html" ]; then
+            echo "Could not locate Android assets/index.html"; exit 1
+          fi
+          cp integration/rokori/rokori-ui.css "$ASSET_DIR/rokori-ui.css"
+          python3 - "$ASSET_DIR/index.html" <<'PY'
+          from pathlib import Path
+          import sys
+          p=Path(sys.argv[1])
+          s=p.read_text(encoding="utf-8")
+          tag='<link rel="stylesheet" href="rokori-ui.css">'
+          if tag not in s:
+              s=s.replace('</head>', tag+'</head>', 1)
+          s=s.replace('OFFLINE · v2.4.0','OFFLINE · v2.6.0')
+          s=s.replace('Robloffline v2.3.0 · R6','Robloffline v2.6.0 · R6')
+          s=s.replace('v2.3.0 · R6 Avatar','v2.6.0 · R6 Avatar')
+          s=s.replace('OFFLINE · v2.4.0','OFFLINE · v2.6.0')
+          p.write_text(s,encoding="utf-8")
+          PY
       - name: Build debug APK
         run: gradle --no-daemon -p "$PROJECT_DIR" assembleDebug
       - name: Collect APK

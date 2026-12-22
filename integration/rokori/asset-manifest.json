@@ -1,0 +1,24 @@
+{
+  "version": "2.5.0",
+  "project": "Robloffline",
+  "rig": "R6",
+  "sourceReview": {
+    "type": "compiled-android-package",
+    "luaSourceFilesFound": 0,
+    "r6AssetsAlreadyPresent": [
+      "avatars/character.rbxm",
+      "avatars/characterR6NoFace.rbxm",
+      "avatars/defaultShirt.rbxm",
+      "avatars/defaultPants.rbxm"
+    ],
+    "additionalCandidateNotBundled": "humanoidR6AnimateChildren.rbxm",
+    "reasonNotBundled": "Third-party package does not establish redistribution rights."
+  },
+  "features": {
+    "localAssetVault": true,
+    "importExtensions": [".rbxm", ".rbxmx", ".rbxl", ".rbxlx"],
+    "maxImportBytes": 52428800,
+    "executeImportedScripts": false,
+    "generalRbxmRendering": false
+  }
+}

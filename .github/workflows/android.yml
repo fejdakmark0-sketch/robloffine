@@ -74,6 +74,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: Robloffline-v2.10.1-debug-apk
-          path: apk-output/Robloffline-v2.7.0-debug.apk
+          path: apk-output/Robloffline-v2.10.1-debug.apk
           if-no-files-found: error
           retention-days: 14

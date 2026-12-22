@@ -1,0 +1,32 @@
+name: Inspect Android UI source
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/inspect-ui.yml"
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract project and collect UI files
+        run: |
+          mkdir -p source ui-inspection
+          unzip -q Robloffline-v2.4.0-GitHub-APK-Build.zip -d source
+          PROJECT_DIR="$(find source -type f -name settings.gradle -printf '%h\n' | head -n 1)"
+          echo "PROJECT_DIR=$PROJECT_DIR"
+          find "$PROJECT_DIR/app/src/main/assets" -maxdepth 3 -type f | sort > ui-inspection/asset-list.txt
+          INDEX="$PROJECT_DIR/app/src/main/assets/index.html"
+          if [ -f "$INDEX" ]; then
+            cp "$INDEX" ui-inspection/index.html
+          else
+            echo "index.html not found at expected path" > ui-inspection/ERROR.txt
+            find "$PROJECT_DIR" -type f -name '*.html' -o -name '*.css' -o -name '*.js' > ui-inspection/candidate-files.txt
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: robloffline-ui-source-inspection
+          path: ui-inspection/
+          if-no-files-found: error

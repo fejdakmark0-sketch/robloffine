@@ -42,6 +42,7 @@ jobs:
             echo "Could not locate Android assets/index.html"; exit 1
           fi
           cp integration/rokori/rokori-ui.css "$ASSET_DIR/rokori-ui.css"
+          cp integration/rokori/r6-chiseled-head.js "$ASSET_DIR/r6-chiseled-head.js"
           cp integration/roblox-home/home.css "$ASSET_DIR/roblox-home.css"
           cp integration/roblox-home/home.js "$ASSET_DIR/roblox-home.js"
           python3 - "$ASSET_DIR/index.html" <<'PY'
@@ -52,12 +53,14 @@ jobs:
           css='<link rel="stylesheet" href="rokori-ui.css">'
           home_css='<link rel="stylesheet" href="roblox-home.css">'
           home_js='<script src="roblox-home.js"></script>'
-          for tag, anchor in ((css,'</head>'),(home_css,'</head>'),(home_js,'</body>')):
+          head_js='<script src="r6-chiseled-head.js"></script>'
+          for tag, anchor in ((css,'</head>'),(home_css,'</head>'),(head_js,'</body>'),(home_js,'</body>')):
               if tag not in s:
                   if anchor not in s:
                       raise SystemExit(f"Missing insertion point: {anchor}")
                   s=s.replace(anchor,tag+anchor,1)
-          s=s.replace('OFFLINE · v2.4.0','OFFLINE · v2.7.0')
+          s=s.replace('OFFLINE · v2.4.0','OFFLINE · v2.10.2')
+          s=s.replace('v2.7.0','v2.10.2')
           s=s.replace('Robloffline v2.3.0 · R6','Robloffline v2.7.0 · R6')
           s=s.replace('v2.3.0 · R6 Avatar','v2.7.0 · R6 Avatar')
           p.write_text(s,encoding="utf-8")
@@ -69,11 +72,11 @@ jobs:
           mkdir -p apk-output
           APK_PATH="$(find "$PROJECT_DIR" -type f -path '*/build/outputs/apk/debug/*.apk' | head -n 1)"
           if [ -z "$APK_PATH" ]; then echo "APK was not produced"; exit 1; fi
-          cp "$APK_PATH" apk-output/Robloffline-v2.10.1-debug.apk
+          cp "$APK_PATH" apk-output/Robloffline-v2.10.2-debug.apk
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Robloffline-v2.10.1-debug-apk
-          path: apk-output/Robloffline-v2.10.1-debug.apk
+          name: Robloffline-v2.10.2-debug-apk
+          path: apk-output/Robloffline-v2.10.2-debug.apk
           if-no-files-found: error
           retention-days: 14

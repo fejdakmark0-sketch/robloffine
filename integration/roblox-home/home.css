@@ -1,0 +1,41 @@
+/* Robloffline v2.7.0 — mobile Roblox-inspired home screen */
+#rbHome{position:fixed;inset:0;z-index:50000;background:#232426;color:#f7f7f8;font-family:Arial,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+#rbHome *{box-sizing:border-box}
+#rbHome .rb-top{height:76px;flex:none;display:flex;align-items:center;gap:14px;padding:0 22px;background:#232426}
+#rbHome .rb-brand{font-size:34px;font-weight:800;letter-spacing:-1.2px;margin-right:auto}
+#rbHome .rb-icon{border:0;background:transparent;color:#fff;font-size:29px;padding:6px;min-width:40px}
+#rbHome .rb-notice{position:relative}
+#rbHome .rb-count{position:absolute;top:-2px;right:-3px;background:#fff;color:#222;border-radius:20px;font-size:11px;padding:2px 5px;font-weight:700}
+#rbHome .rb-scroll{overflow-y:auto;overscroll-behavior:contain;flex:1;padding:18px 0 28px;scrollbar-width:none}
+#rbHome .rb-scroll::-webkit-scrollbar{display:none}
+#rbHome .rb-user{display:flex;align-items:center;gap:13px;padding:12px 22px 28px;font-size:20px}
+#rbHome .rb-userpic{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#777,#292b30);font-size:26px}
+#rbHome .rb-section{margin:0 0 30px}
+#rbHome .rb-section-title{font-size:22px;padding:0 22px 16px;font-weight:400}
+#rbHome .rb-arrow{font-size:25px;margin-left:7px}
+#rbHome .rb-rail{display:flex;gap:13px;overflow-x:auto;padding:0 22px 5px;scroll-snap-type:x mandatory;scrollbar-width:none}
+#rbHome .rb-rail::-webkit-scrollbar{display:none}
+#rbHome .rb-friend{width:122px;flex:0 0 122px;text-align:center;scroll-snap-align:start}
+#rbHome .rb-friendpic{width:122px;height:122px;border-radius:50%;display:grid;place-items:center;background:#2c2e32;font-size:45px;overflow:hidden}
+#rbHome .rb-add{background:#696b6e;border:4px solid #d8dadd;font-size:48px}
+#rbHome .rb-friendname{font-size:14px;margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#rbHome .rb-game{width:158px;flex:0 0 158px;scroll-snap-align:start}
+#rbHome .rb-art{height:158px;border-radius:12px;display:grid;place-items:center;overflow:hidden;font-size:48px;font-weight:900;text-align:center;line-height:1.05;padding:10px;background:linear-gradient(135deg,#3a5d82,#1b2532)}
+#rbHome .rb-game:nth-child(2) .rb-art{background:linear-gradient(135deg,#e9a82e,#b43d28)}
+#rbHome .rb-game:nth-child(3) .rb-art{background:linear-gradient(135deg,#20252d,#772b37)}
+#rbHome .rb-game:nth-child(4) .rb-art{background:linear-gradient(135deg,#4a9bb4,#334e7b)}
+#rbHome .rb-game-title{font-size:16px;line-height:1.25;margin-top:8px;min-height:40px}
+#rbHome .rb-meta{font-size:13px;color:#b9bbbf;margin-top:8px}
+#rbHome .rb-bottom{height:68px;flex:none;background:#202123;border-top:1px solid #383a3d;display:flex;justify-content:space-around;align-items:center;padding-bottom:env(safe-area-inset-bottom)}
+#rbHome .rb-tab{border:0;background:none;color:#eee;font-size:27px;width:20%;height:100%;display:grid;place-items:center}
+#rbHome .rb-tab.active{color:#fff}
+#rbHome .rb-tab .rb-me{width:42px;height:42px;border-radius:50%;background:linear-gradient(145deg,#d9d9d9,#555);display:grid;place-items:center;font-size:22px}
+#rbHome .rb-modal{position:absolute;inset:8% 6%;z-index:3;background:#292b2f;border:1px solid #555;border-radius:16px;padding:18px;display:none;overflow:auto;box-shadow:0 15px 50px #000b}
+#rbHome .rb-modal h2{margin:0 0 14px}
+#rbHome .rb-modal button{background:#3b3e44;color:#fff;border:1px solid #60636a;border-radius:9px;padding:10px 14px;margin:5px}
+#rbHome .rb-heads{display:flex;gap:14px}
+#rbHome .rb-head-choice{width:110px;height:120px;background:#383a3f;border-radius:12px;display:grid;place-items:center}
+#rbHome .rb-head-shape{width:58px;height:64px;background:linear-gradient(110deg,#d1d1d1,#777);clip-path:polygon(10% 0,90% 0,100% 12%,100% 88%,88% 100%,12% 100%,0 88%,0 12%);position:relative}
+#rbHome .rb-head-shape:after{content:"";position:absolute;left:14px;top:23px;width:7px;height:7px;border-radius:50%;background:#171717;box-shadow:22px 0 #171717}
+#rbHome .rb-search{margin:0 22px 20px;width:calc(100% - 44px);padding:12px 15px;border-radius:10px;border:1px solid #555;background:#303236;color:#fff;font-size:16px}
+@media(min-width:700px){#rbHome .rb-scroll{max-width:900px;width:100%;margin:auto}#rbHome .rb-top{padding:0 max(22px,calc((100vw - 900px)/2))}#rbHome .rb-section-title{font-size:24px}}

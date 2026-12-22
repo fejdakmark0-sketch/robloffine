@@ -8,6 +8,7 @@ on:
       - ".github/workflows/android.yml"
       - ".github/workflows/inspect-ui.yml"
       - "integration/rokori/**"
+      - "integration/roblox-home/**"
 
 jobs:
   build:
@@ -28,31 +29,37 @@ jobs:
         run: |
           mkdir -p source
           unzip -q Robloffline-v2.4.0-GitHub-APK-Build.zip -d source
-          PROJECT_DIR="$(find source -type f -name settings.gradle -printf '%h\n' | head -n 1)"
+          PROJECT_DIR="$(find source -type f -name settings.gradle -printf '%h\\n' | head -n 1)"
           if [ -z "$PROJECT_DIR" ]; then echo "Could not find settings.gradle"; exit 1; fi
           echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
-      - name: Apply v2.6.0 UI refresh
+      - name: Apply v2.7.0 mobile home screen
         run: |
           ASSET_DIR="$PROJECT_DIR/app/src/main/assets"
           if [ ! -f "$ASSET_DIR/index.html" ]; then
-            ASSET_DIR="$(find "$PROJECT_DIR" -type f -name index.html -path '*/assets/*' -printf '%h\n' | head -n 1)"
+            ASSET_DIR="$(find "$PROJECT_DIR" -type f -name index.html -path '*/assets/*' -printf '%h\\n' | head -n 1)"
           fi
           if [ -z "$ASSET_DIR" ] || [ ! -f "$ASSET_DIR/index.html" ]; then
             echo "Could not locate Android assets/index.html"; exit 1
           fi
           cp integration/rokori/rokori-ui.css "$ASSET_DIR/rokori-ui.css"
+          cp integration/roblox-home/home.css "$ASSET_DIR/roblox-home.css"
+          cp integration/roblox-home/home.js "$ASSET_DIR/roblox-home.js"
           python3 - "$ASSET_DIR/index.html" <<'PY'
           from pathlib import Path
           import sys
           p=Path(sys.argv[1])
           s=p.read_text(encoding="utf-8")
-          tag='<link rel="stylesheet" href="rokori-ui.css">'
-          if tag not in s:
-              s=s.replace('</head>', tag+'</head>', 1)
-          s=s.replace('OFFLINE · v2.4.0','OFFLINE · v2.6.0')
-          s=s.replace('Robloffline v2.3.0 · R6','Robloffline v2.6.0 · R6')
-          s=s.replace('v2.3.0 · R6 Avatar','v2.6.0 · R6 Avatar')
-          s=s.replace('OFFLINE · v2.4.0','OFFLINE · v2.6.0')
+          css='<link rel="stylesheet" href="rokori-ui.css">'
+          home_css='<link rel="stylesheet" href="roblox-home.css">'
+          home_js='<script src="roblox-home.js"></script>'
+          for tag, anchor in ((css,'</head>'),(home_css,'</head>'),(home_js,'</body>')):
+              if tag not in s:
+                  if anchor not in s:
+                      raise SystemExit(f"Missing insertion point: {anchor}")
+                  s=s.replace(anchor,tag+anchor,1)
+          s=s.replace('OFFLINE · v2.4.0','OFFLINE · v2.7.0')
+          s=s.replace('Robloffline v2.3.0 · R6','Robloffline v2.7.0 · R6')
+          s=s.replace('v2.3.0 · R6 Avatar','v2.7.0 · R6 Avatar')
           p.write_text(s,encoding="utf-8")
           PY
       - name: Build debug APK
@@ -62,11 +69,11 @@ jobs:
           mkdir -p apk-output
           APK_PATH="$(find "$PROJECT_DIR" -type f -path '*/build/outputs/apk/debug/*.apk' | head -n 1)"
           if [ -z "$APK_PATH" ]; then echo "APK was not produced"; exit 1; fi
-          cp "$APK_PATH" apk-output/Robloffline-v2.4.0-debug.apk
+          cp "$APK_PATH" apk-output/Robloffline-v2.7.0-debug.apk
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Robloffline-v2.4.0-debug-apk
-          path: apk-output/Robloffline-v2.4.0-debug.apk
+          name: Robloffline-v2.7.0-debug-apk
+          path: apk-output/Robloffline-v2.7.0-debug.apk
           if-no-files-found: error
           retention-days: 14
